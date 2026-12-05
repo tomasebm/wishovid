@@ -43,3 +43,15 @@ One entry per technical choice: what we chose, why, and what we rejected.
 
 ## 9. No copies of the paid service's workflows or prompts
 - **Why:** everything here is written from scratch. We compare against the service; we don't reproduce its material.
+
+## 10. Brief: a markdown file with three optional `key: value` lines
+- **Why:** easy to write by hand, and the same file goes to both pipelines. Parsing it takes ~10 lines.
+- **Rejected:** YAML front matter (extra dependency) and JSON (unpleasant to write by hand).
+
+## 11. Storyboard schema: few fields, fixed framing list, cross-checks
+- **Why:** each field is something an image prompt needs. `framing` is a fixed list so the LLM can't make up a value. The validator checks that shots are numbered 1..n and only use declared characters, which catches common LLM mistakes before any image is paid for.
+- **Rejected:** free-text shot descriptions. They can't be checked or reused in prompts.
+
+## 12. `requirements.txt` + `.venv`
+- **Why:** the simplest setup that anyone knows.
+- **Rejected:** poetry/uv/pyproject packaging. Nothing here gets published as a package.
