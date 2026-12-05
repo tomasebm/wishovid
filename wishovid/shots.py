@@ -1,13 +1,13 @@
 """Storyboard -> one still per shot (Flux2 Klein 9B).
 
-Try it:  python -m wishove.shots briefs/lighthouse.md outputs/lighthouse/plan-claude-opus-5-5.json
+Try it:  python -m wishovid.shots briefs/lighthouse.md outputs/lighthouse/plan-claude-opus-5-5.json
 """
 import argparse
 from pathlib import Path
 
-from wishove.brief import Brief, load_brief
-from wishove.images import generate
-from wishove.schema import Shot, Storyboard
+from wishovid.brief import Brief, load_brief
+from wishovid.images import generate
+from wishovid.schema import Shot, Storyboard
 
 HEIGHTS = {"ground": "camera on the ground", "low": "low camera looking up", "eye": "eye-level camera",
            "high": "high camera looking down", "overhead": "camera straight overhead"}

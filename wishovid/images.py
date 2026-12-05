@@ -1,6 +1,6 @@
 """Images with Flux2 Klein 9B on fal.ai (DECISIONS #3, #18).
 
-Try it:  python -m wishove.images "a red kite over a grey beach" outputs/test
+Try it:  python -m wishovid.images "a red kite over a grey beach" outputs/test
 """
 import base64
 import json

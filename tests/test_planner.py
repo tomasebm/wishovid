@@ -1,8 +1,8 @@
 import pytest
 
-from wishove import planner
-from wishove.brief import load_brief
-from wishove.schema import Storyboard
+from wishovid import planner
+from wishovid.brief import load_brief
+from wishovid.schema import Storyboard
 from tests.test_schema import board
 
 BRIEF = load_brief("briefs/lighthouse.md")

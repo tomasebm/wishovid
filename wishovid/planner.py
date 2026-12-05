@@ -1,6 +1,6 @@
 """Brief -> Storyboard, using an open model on OpenRouter (or Claude, as a baseline).
 
-Try it:  python -m wishove.planner briefs/lighthouse.md [--model claude-opus-5-5]
+Try it:  python -m wishovid.planner briefs/lighthouse.md [--model claude-opus-5-5]
 """
 import argparse
 import json
@@ -12,8 +12,8 @@ import requests
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
-from wishove.brief import Brief, load_brief
-from wishove.schema import Storyboard
+from wishovid.brief import Brief, load_brief
+from wishovid.schema import Storyboard
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"

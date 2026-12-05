@@ -1,4 +1,6 @@
-# WISHOVE
+# Wishovid
+
+*Wish over video:* from an idea to a film. Storyboard first, video next.
 
 An open-source storyboard pipeline that runs on one consumer AMD GPU: idea → shot plan → consistent stills.
 It is benchmarked side by side against a paid commercial pipeline: what do you get for free?

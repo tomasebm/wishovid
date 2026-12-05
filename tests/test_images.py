@@ -1,6 +1,6 @@
 import pytest
 
-from wishove.images import request_body
+from wishovid.images import request_body
 
 
 def test_text_only():

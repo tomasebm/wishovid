@@ -1,9 +1,9 @@
 from pathlib import Path
 
 from tests.test_schema import board
-from wishove.brief import Brief
-from wishove.schema import Storyboard
-from wishove.shots import shot_prompt, shot_refs
+from wishovid.brief import Brief
+from wishovid.schema import Storyboard
+from wishovid.shots import shot_prompt, shot_refs
 
 BRIEF = Brief(title="T", look="35mm film", idea="x")
 BOARD = Storyboard.model_validate(board())

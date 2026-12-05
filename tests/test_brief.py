@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from wishove.brief import load_brief
+from wishovid.brief import load_brief
 
 
 def test_example_brief():

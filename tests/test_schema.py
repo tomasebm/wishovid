@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from wishove.schema import Storyboard
+from wishovid.schema import Storyboard
 
 
 def board(**changes):
