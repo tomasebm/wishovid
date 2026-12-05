@@ -29,3 +29,13 @@ def test_refs_characters_first_and_max_four():
     shot = SHOT.model_copy(update={"characters": ["A", "B", "C", "D"]})
     refs = {n: Path(f"{n}.png") for n in ["A", "B", "C", "D", "Beach"]}
     assert shot_refs(BOARD, shot, refs) == [Path(f"{n}.png") for n in "ABCD"]
+
+
+def test_asset_refs_finds_newest(tmp_path):
+    from wishovid.shots import asset_refs
+    plan = tmp_path / "plan.json"
+    for f in ["characters/ana/sheet-v1-01.png", "characters/ana/sheet-v2-01.png", "locations/beach/location-v1-01.png"]:
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / f).write_bytes(b"x")
+    refs = asset_refs(plan, BOARD)
+    assert refs["Ana"].name == "sheet-v2-01.png" and refs["Beach"].name == "location-v1-01.png"

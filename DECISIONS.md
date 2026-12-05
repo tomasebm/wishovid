@@ -94,3 +94,8 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **How:** fal returns at most 4 images per call, so 8 options take two calls (`generate(..., first=5)` numbers the second batch 05–08). The prompt asks for an empty, eye-level, 28 mm wide view with no lettering. The picked option is copied to `location-v1`, and fix edits add v2, v3... through `edits.py`, which characters now use too.
 - **Why:** a batch to pick from is how the paid run got its location (DECISIONS #13). The shared `edits.py` is only there because two steps use the same versioning.
 - **Seen:** the beach options vary a lot; the workshop options are nearly identical. Most "gallery" options show the lighthouse top from outside, not the deck the characters stand on: "establishing view" pulls the camera out.
+
+## 22. Consistency: Klein's own references are enough (no IP-Adapter, no LoRA)
+- **Test:** the 6 lighthouse shots, text only vs with character sheets and location picks as references. With references, the beach, the workshop, the robot's design and Maren stayed the same across shots. Comparison: `benchmark/stills/lighthouse/notes.md`.
+- **Rule added:** "Each character appears exactly once" when references are used. The sheet shows each character three times, and the model sometimes drew two robots. The rule fixed the shot it was tested on, but duplicates still show up in about 1 of 6 shots per run.
+- **Rejected:** IP-Adapter or a character LoRA. Extra models and nodes for a problem the built-in references already solve. The remaining duplicates are better handled by re-rendering one shot.
