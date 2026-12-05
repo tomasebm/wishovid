@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from wishovid.character import casting_prompt, fix_prompt, folder, latest_sheet, sheet_prompt
+from wishovid.character import casting_prompt, folder, latest_sheet, sheet_prompt
+from wishovid.edits import fix_prompt
 from wishovid.schema import Character
 
 ANA = Character(name="Ana Lu", look="60s, grey bun.", clothing="yellow raincoat.")

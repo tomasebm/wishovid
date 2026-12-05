@@ -37,8 +37,9 @@ def request_body(prompt: str, aspect: str, n: int, refs: list[Path], seed: int |
 
 
 def generate(prompt: str, out_dir: Path, name: str, aspect: str = "16:9", n: int = 1,
-             refs: list[Path] = (), seed: int | None = None) -> list[Path]:
-    """Render n images and save them as out_dir/name-01.png ..., plus name.json with the settings."""
+             refs: list[Path] = (), seed: int | None = None, first: int = 1) -> list[Path]:
+    """Render n images and save them as out_dir/name-01.png ... (numbering starts at `first`),
+    plus name.json with the settings."""
     load_dotenv()
     endpoint = EDIT if refs else TEXT
     response = requests.post(f"https://fal.run/{endpoint}", timeout=300,
@@ -50,14 +51,14 @@ def generate(prompt: str, out_dir: Path, name: str, aspect: str = "16:9", n: int
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
-    for i, image in enumerate(result["images"], start=1):
+    for i, image in enumerate(result["images"], start=first):
         path = out_dir / f"{name}-{i:02d}.png"
         path.write_bytes(requests.get(image["url"], timeout=120).content)
         paths.append(path)
     # Keep what's needed to reproduce or compare the run (the reference images by path, not inline).
     settings = {"endpoint": endpoint, "prompt": prompt, "aspect": aspect, "refs": [str(r) for r in refs],
                 "seed": result["seed"], "timings": result.get("timings"), "images": [str(p) for p in paths]}
-    (out_dir / f"{name}.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
+    (out_dir / f"{name}-{first:02d}.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
     return paths
 
 

@@ -89,3 +89,8 @@ One entry per technical choice: what we chose, why, and what we rejected.
 ## 20. Casting prompt: only the character's look, no words about people or clothes
 - **Why:** the first prompt said "head and shoulders, plain t-shirt" and gave a robot head on a man. A conditional "if it wears clothes" still put a man behind the robot in 2 of 4. With only the look, all 8 options came out right. Clothes come later, at the wardrobe step.
 - **Seen:** a very detailed look (Maren) gives 4 near-identical faces. Good for consistency, but the pick matters little. If we need more variety later, the planner can write a shorter look.
+
+## 21. Locations: 8 options in two calls of 4, the pick becomes version 1
+- **How:** fal returns at most 4 images per call, so 8 options take two calls (`generate(..., first=5)` numbers the second batch 05–08). The prompt asks for an empty, eye-level, 28 mm wide view with no lettering. The picked option is copied to `location-v1`, and fix edits add v2, v3... through `edits.py`, which characters now use too.
+- **Why:** a batch to pick from is how the paid run got its location (DECISIONS #13). The shared `edits.py` is only there because two steps use the same versioning.
+- **Seen:** the beach options vary a lot; the workshop options are nearly identical. Most "gallery" options show the lighthouse top from outside, not the deck the characters stand on: "establishing view" pulls the camera out.

@@ -7,6 +7,7 @@
 import argparse
 from pathlib import Path
 
+from wishovid import edits
 from wishovid.images import generate
 from wishovid.schema import Character, Storyboard
 
@@ -27,18 +28,13 @@ def sheet_prompt(c: Character, wardrobe: str) -> str:
             f"{NO_TEXT}")
 
 
-def fix_prompt(instruction: str) -> str:
-    return f"Edit image 1. Change only this: {instruction} Keep everything else exactly the same. {NO_TEXT}"
-
-
 def folder(plan_path: Path, name: str) -> Path:
     return plan_path.parent / "characters" / name.lower().replace(" ", "-")
 
 
 def latest_sheet(folder: Path) -> Path | None:
-    """The newest sheet version (sheet-v1, then each fix adds v2, v3...). This is the reference for the shots."""
-    sheets = sorted(folder.glob("sheet-v*-01.png"), key=lambda p: int(p.stem.split("-v")[1].split("-")[0]))
-    return sheets[-1] if sheets else None
+    """The newest sheet version: the reference for the shots."""
+    return edits.latest(folder, "sheet")
 
 
 def cast(c: Character, out: Path, look: str, n: int = 4) -> list[Path]:
@@ -51,9 +47,7 @@ def sheet(c: Character, out: Path, pick: int, wardrobe: str = "") -> Path:
 
 
 def fix(out: Path, instruction: str) -> Path:
-    current = latest_sheet(out)
-    version = int(current.stem.split("-v")[1].split("-")[0]) + 1
-    return generate(fix_prompt(instruction), out, f"sheet-v{version}", "16:9", refs=[current])[0]
+    return edits.fix(out, "sheet", instruction, "16:9")
 
 
 if __name__ == "__main__":
