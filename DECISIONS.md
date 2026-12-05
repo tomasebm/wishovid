@@ -99,3 +99,9 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **Test:** the 6 lighthouse shots, text only vs with character sheets and location picks as references. With references, the beach, the workshop, the robot's design and Maren stayed the same across shots. Comparison: `benchmark/stills/lighthouse/notes.md`.
 - **Rule added:** "Each character appears exactly once" when references are used. The sheet shows each character three times, and the model sometimes drew two robots. The rule fixed the shot it was tested on, but duplicates still show up in about 1 of 6 shots per run.
 - **Rejected:** IP-Adapter or a character LoRA. Extra models and nodes for a problem the built-in references already solve. The remaining duplicates are better handled by re-rendering one shot.
+
+## 23. One `run` command; progress lives in the files
+- **How:** `python -m wishovid run <brief>` checks which files already exist in `outputs/<brief>-<model>/` (plan, casting, sheet, options, pick, shots), does the next missing step, and stops with the exact next command when a choice is needed (`--pick N`). `--redo N` adds a new take of shot N instead of overwriting.
+- **Why:** no state file or database to keep in sync: the files are the state. Re-running is always safe, and nothing paid runs twice. The test replaces every paid call with a fake that writes files.
+- **Rejected:** an interactive prompt that waits for input. You can't script it, and closing the terminal loses your place.
+- **Seen:** `--redo 2` on the lighthouse shot 2 gave the same duplicate robot again. The action shows only the robot's buried head while its reference shows the whole robot, so the model draws both. A redo can't fix a mismatch like that; the plan's wording has to say what is visible.

@@ -25,3 +25,9 @@ look: 35mm film, overcast light
 
 The idea in plain words: who, where, what happens.
 ```
+
+## Run
+```
+python -m wishovid run briefs/lighthouse.md [--model claude-opus-5-5]
+```
+It plans, casts, makes locations and renders shots, and stops whenever you need to choose. It prints what to look at and the next command (`--pick N`). Run it again to continue; finished steps are skipped. `--redo N` makes a new take of shot N. Output: `outputs/<brief>-<model>/`.
