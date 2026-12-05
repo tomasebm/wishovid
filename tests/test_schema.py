@@ -54,3 +54,19 @@ def test_bad_lens():
 
 def test_schema_exports():
     assert "shots" in Storyboard.model_json_schema()["properties"]
+
+
+def test_older_plans_without_partly_visible_load():
+    assert Storyboard.model_validate(board()).shots[0].partly_visible == []
+
+
+def test_partly_visible_must_be_in_shot():
+    import pytest
+    b = board()
+    b["shots"][0]["partly_visible"] = ["Nobody"]
+    with pytest.raises(ValueError):
+        Storyboard.model_validate(b)
+
+
+def test_partly_visible_is_required_in_schema():
+    assert "partly_visible" in Storyboard.model_json_schema()["$defs"]["Shot"]["required"]

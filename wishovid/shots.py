@@ -15,8 +15,9 @@ HEIGHTS = {"ground": "camera on the ground", "low": "low camera looking up", "ey
 
 
 def shot_refs(board: Storyboard, shot: Shot, refs: dict[str, Path]) -> list[Path]:
-    """Reference images for this shot: its characters first, then its location. Klein takes at most 4."""
-    names = [*shot.characters, shot.location]
+    """Reference images for this shot: its characters first, then its location. Klein takes at most 4.
+    A partly visible character gets no reference: its full-body sheet makes the model draw the whole body (DECISIONS #26)."""
+    names = [*[c for c in shot.characters if c not in shot.partly_visible], shot.location]
     return [refs[n] for n in names if n in refs][:4]
 
 
@@ -24,7 +25,10 @@ def shot_prompt(brief: Brief, board: Storyboard, shot: Shot, refs: dict[str, Pat
     used = shot_refs(board, shot, refs)
     lines = [f"A {shot.framing} shot on a {shot.lens_mm} mm lens, {HEIGHTS[shot.height]}.", shot.action]
     for c in board.characters:
-        if c.name in shot.characters:
+        if c.name in shot.partly_visible:
+            # Any full-body text or sheet makes the model draw the whole body; the action describes the part (DECISIONS #26).
+            lines.append(f"{c.name}: only the part the action describes is in frame. Do not draw the rest of {c.name}.")
+        elif c.name in shot.characters:
             ref = f" (image {used.index(refs[c.name]) + 1})" if c.name in refs and refs[c.name] in used else ""
             lines.append(f"{c.name}{ref}: {c.look} Wearing {c.clothing}")
     loc = next(l for l in board.locations if l.name == shot.location)

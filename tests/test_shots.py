@@ -39,3 +39,11 @@ def test_asset_refs_finds_newest(tmp_path):
         (tmp_path / f).write_bytes(b"x")
     refs = asset_refs(plan, BOARD)
     assert refs["Ana"].name == "sheet-v2-01.png" and refs["Beach"].name == "location-v1-01.png"
+
+
+def test_partly_visible_gets_no_ref_and_no_full_description():
+    shot = SHOT.model_copy(update={"partly_visible": ["Ana"]})
+    refs = {"Ana": Path("ana.png"), "Beach": Path("beach.png")}
+    assert shot_refs(BOARD, shot, refs) == [Path("beach.png")]
+    p = shot_prompt(BRIEF, BOARD, shot, refs)
+    assert "Ana: only the part the action describes" in p and "grey bun" not in p and "Place (image 1):" in p

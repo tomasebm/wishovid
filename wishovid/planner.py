@@ -29,7 +29,7 @@ Rules:
 - Describe each character once, in enough detail to draw them the same way in every shot.
 - One location per distinct place in the story. Each location description is the empty place: no people in it.
 - Each shot's action says who does what. How someone looks is not an action.
-- If only part of a character is in frame (buried, hidden, cut off by the framing), the action says which part shows and that the rest is not visible.
+- If only part of a character is in frame (buried, hidden, cut off by the framing), the action says which part shows, what that part looks like (material, colour), and that the rest is not visible. The character goes in partly_visible: the image model gets only the action for them.
 - Only use the character names you declared.
 - No readable text anywhere: no signs with lettering, no captions, no logos.
 - Lens by framing: wide 24-35 mm, medium 40-50 mm, close-up 65-85 mm, extreme close-up 100 mm or more.

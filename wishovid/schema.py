@@ -33,7 +33,17 @@ class Shot(Strict):
         description="Exactly one move. Static unless the move has a reason.")
     action: str = Field(description="Who does what, and which part of a character shows if only part is in frame. Appearance is not an action.")
     characters: list[str] = Field(description="Names of declared characters visible in the shot.")
+    partly_visible: list[str] = Field(description="Characters of whom only part is in frame (buried, hidden, cut off). "
+                                                  "Usually empty.")
     mood: str
+
+    @model_validator(mode="before")
+    @classmethod
+    def older_plans(cls, data):
+        # Plans saved before partly_visible existed (DECISIONS #26).
+        if isinstance(data, dict):
+            data.setdefault("partly_visible", [])
+        return data
 
 
 class Storyboard(Strict):
@@ -50,6 +60,8 @@ class Storyboard(Strict):
             if shot.number != i:
                 raise ValueError(f"shot {shot.number} should be numbered {i}")
             unknown = set(shot.characters) - names
+            if set(shot.partly_visible) - set(shot.characters):
+                raise ValueError(f"shot {i}: partly_visible must also be in characters")
             if unknown:
                 raise ValueError(f"shot {i} uses unknown characters: {sorted(unknown)}")
             if shot.location not in places:
