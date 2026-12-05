@@ -126,3 +126,14 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **How:** 3 briefs (one character: night baker; two characters: lighthouse; product: copper kettle), planned once with the Claude baseline; both sides render that same `plan.json`. The free side runs `run --out outputs/bench/<brief>`; the agent made the picks. Only take 1 of each shot counts, flaws included. Shots are copied as JPG (quality 92) to `benchmark/runs/<brief>/free/`, with `stats.json` (images, cost at ~$0.01 each, inference seconds).
 - **Why:** a shared plan means only image generation differs. Redoing bad takes on one side would hide its failure rate. PNGs were 28 MB for 18 shots; JPGs are 4 MB.
 - **Rejected:** the open planner for the shared plan (it packs several actions into one shot, see `benchmark/planner/`), and best-of-N takes.
+
+## 28. Metrics: CLIP ViT-L/14 through `transformers`, on the CPU
+- **How:** `python -m wishovid.metrics benchmark/`. `clip_score` = 100 x cosine(shot, action text), 0 if negative; the action is cut at CLIP's 77 tokens. `char_sim` = cosine between the shot and the sheet (`<side>/refs/<name>.jpg`) of each character fully in it; partly visible characters are skipped. One row per shot in `benchmark/results.csv`.
+- **Why:** ViT-L/14 is the usual model for CLIP score. 18-36 images take a minute on the CPU, so no GPU setup. Each side is compared against its own sheet, which measures how well it keeps the cast it made.
+- **Limits:** whole-image embeddings mix character, place and style, so `char_sim` is rough with two characters in a shot. The kettle (a product, no full character) gets no consistency number.
+- **Rejected:** open_clip (more dependencies for the same model) and pairwise similarity between shots (the shared location inflates it).
+
+## 29. Rating page: one generated static HTML file, pairs embedded
+- **How:** `python -m wishovid.rating benchmark/` writes `benchmark/rate.html` with every shot that has both sides, left/right and order random. Clicks store the winning side's name (free/paid/tie) in localStorage; "Download ratings" saves `ratings.json`, which goes in `benchmark/`.
+- **Why:** browsers block reading local JSON from `file://`, so the data is inside the page; it opens offline with a double-click. Storing side names keeps the result independent of the order shown.
+- **Rejected:** a local server or a form backend, for one rater and 18 pairs.
