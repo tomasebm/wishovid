@@ -30,7 +30,9 @@ Rules:
 - One location per distinct place in the story. Each location description is the empty place: no people in it.
 - Each shot's action says who does what. How someone looks is not an action.
 - Only use the character names you declared.
-- No readable text anywhere: no signs with lettering, no captions, no logos."""
+- No readable text anywhere: no signs with lettering, no captions, no logos.
+- Lens by framing: wide 24-35 mm, medium 40-50 mm, close-up 65-85 mm, extreme close-up 100 mm or more.
+- One camera move per shot, and only with a reason (push in for a realisation, pull out for a reveal); otherwise static."""
 
 
 def messages(brief: Brief) -> list[dict]:

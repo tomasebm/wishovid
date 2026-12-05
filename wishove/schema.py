@@ -24,8 +24,13 @@ class Location(Strict):
 class Shot(Strict):
     number: int
     location: str = Field(description="Name of one declared location.")
+    # Camera as separate parts instead of free text, so framing, lens and move can't contradict
+    # each other (DECISIONS #19, after github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5).
     framing: Literal["wide", "medium", "close-up", "extreme close-up"]
-    camera: str = Field(description="Angle, height, lens, movement.")
+    lens_mm: int = Field(ge=14, le=200, description="Full-frame focal length in mm.")
+    height: Literal["ground", "low", "eye", "high", "overhead"]
+    move: Literal["static", "push in", "pull out", "pan", "tilt", "track", "orbit", "crane", "handheld"] = Field(
+        description="Exactly one move. Static unless the move has a reason.")
     action: str = Field(description="Who does what. Appearance is not an action.")
     characters: list[str] = Field(description="Names of declared characters visible in the shot.")
     mood: str

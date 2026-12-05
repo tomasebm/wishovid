@@ -3,74 +3,82 @@
   "characters": [
     {
       "name": "Maren",
-      "look": "Woman in her mid-sixties, tall and lean with slightly stooped shoulders, weathered fair skin with deep crow's feet and wind-reddened cheeks, pale grey-blue eyes, strong straight nose, thin lips. Silver-white hair, shoulder length, worn in a loose low braid with wisps blowing free. Rough, knuckly hands.",
-      "clothing": "Faded mustard-orange oilskin raincoat, open over a thick cream cable-knit fisherman's sweater; dark navy wool trousers tucked into scuffed black rubber knee boots; a grey knitted scarf; small round wire-rimmed reading glasses on a cord around her neck."
+      "look": "Woman in her mid-sixties, lean and wiry, about 1.65 m tall, weathered pale skin with deep crow's feet and wind-reddened cheeks, pale grey-blue eyes, strong straight nose, thin lips, shoulder-length thick silver-white hair tied back in a low loose ponytail with stray strands in her face, rough hands with large knuckles",
+      "clothing": "Faded mustard-orange oilskin raincoat reaching mid-thigh, worn open over a thick cream cable-knit fisherman's sweater, dark navy wool trousers tucked into tall black rubber boots, small round wire-rimmed reading glasses on a black cord around her neck"
     },
     {
       "name": "Robot",
-      "look": "Small robot about 40 cm tall, rounded boxy body of riveted sheet metal, rusted orange-brown with patches of chipped teal-green paint. Dome head with one large round glass lens for an eye that glows warm amber when powered. Two short jointed arms ending in three-fingered pincers, stubby treaded feet, a thin bent antenna on top of the head, a small hinged panel on its chest.",
-      "clothing": "Nothing worn or carried; a small coil of frayed copper wire hangs from one shoulder joint."
+      "look": "Small boxy robot about 40 cm tall, rounded rectangular head with two round glass camera eyes that glow soft warm amber when on, short cylindrical neck, square torso with a hinged chest panel, two thin jointed arms ending in three-finger pincer hands, two short stubby legs with flat feet, body of dull teal-painted metal heavily flaked and streaked with orange rust, small dent on the left side of its head",
+      "clothing": "None; one short bent antenna on top of its head"
     }
   ],
   "locations": [
     {
-      "name": "Beach",
-      "description": "Wide grey-sand beach after a storm, strewn with dark kelp, driftwood and tangled rope. Wet sand reflecting the sky, choppy teal-grey sea with white foam lines. In the distance on a rocky headland, a white lighthouse with a dark red top and its small keeper's cottage.",
-      "light": "Flat overcast daylight, heavy low clouds, soft diffused light, muted teal sea and sand, cold palette; 35mm film grain."
+      "name": "Storm beach",
+      "description": "Long, empty grey-sand beach after a storm, littered with tangled kelp, driftwood and foam lines, low dunes with pale marram grass, a choppy slate-teal sea, and a white lighthouse with a dark red top standing on a rocky point in the distance",
+      "light": "Flat overcast daylight, heavy low grey clouds, soft shadowless light, muted teal sea and sand tones with faint orange warmth breaking at the horizon"
     },
     {
-      "name": "Workshop",
-      "description": "Cramped ground-floor workroom inside the lighthouse, curved whitewashed stone walls with peeling paint. A heavy scarred wooden workbench under a small deep-set window looking onto the grey sea. Tools hang on pegs, jars of screws, an oil can, soldering iron, coils of wire, a brass desk lamp with a green shade, a kettle and a chipped mug.",
-      "light": "Grey overcast daylight from the window mixed with a warm orange pool from the desk lamp; teal shadows, orange highlights; 35mm film grain."
+      "name": "Lighthouse workshop",
+      "description": "Small round stone room at the base of the lighthouse, curved whitewashed walls with peeling paint, a heavy wooden workbench under a deep-set window, scattered hand tools, jars of screws, coils of copper wire, an oil can, a hanging pegboard of wrenches, a clamp-arm lamp",
+      "light": "Cool grey daylight from the small window mixed with the warm orange pool of the workbench lamp"
     },
     {
-      "name": "Lantern gallery",
-      "description": "The narrow iron balcony circling the top of the lighthouse, rusted railing, glass lantern room behind it with the large lens. Beyond: dark sea to the horizon under a cloudy night sky.",
-      "light": "Night, deep teal-blue sky with a faint break in the clouds, the lighthouse beam sweeping overhead in a warm orange-white arc, soft spill on the balcony; 35mm film grain."
+      "name": "Lighthouse gallery",
+      "description": "Narrow circular iron balcony around the top of the lighthouse, waist-high railing painted teal and chipped, the glass lantern room behind it with the great lens, the dark open sea stretching below to the horizon",
+      "light": "Night, deep blue-teal sky with breaking clouds, the slow sweeping warm beam of the lighthouse overhead, faint moonlight on the water"
     }
   ],
   "shots": [
     {
       "number": 1,
-      "location": "Beach",
+      "location": "Storm beach",
       "framing": "wide",
-      "camera": "Static, eye level, 35mm lens, lighthouse on the headland in the background.",
-      "action": "Maren walks slowly along the waterline, head down, scanning the storm debris, wind tugging at her coat.",
+      "lens_mm": 28,
+      "height": "eye",
+      "move": "static",
+      "action": "Maren walks slowly along the waterline away from the distant lighthouse, stepping over kelp and driftwood, scanning the sand",
       "characters": [
         "Maren"
       ],
-      "mood": "Quiet, lonely, calm after the storm"
+      "mood": "Quiet, desolate, calm after the storm"
     },
     {
       "number": 2,
-      "location": "Beach",
+      "location": "Storm beach",
       "framing": "close-up",
-      "camera": "Low angle near the sand, 50mm lens, shallow focus, slight push in.",
-      "action": "Maren kneels and brushes wet sand away from the Robot, which lies half buried on its side, its dark lens eye facing up.",
+      "lens_mm": 75,
+      "height": "low",
+      "move": "push in",
+      "action": "Maren stops, crouches and brushes wet sand away with her hand, uncovering the rusty head and one glass eye of the Robot half buried in the sand",
       "characters": [
         "Maren",
         "Robot"
       ],
-      "mood": "Curious, tender discovery"
+      "mood": "Curious discovery"
     },
     {
       "number": 3,
-      "location": "Beach",
-      "framing": "medium",
-      "camera": "Handheld, slight follow from behind and to the side, 35mm lens.",
-      "action": "Maren carries the Robot in both arms against her chest, walking up the beach toward the lighthouse.",
+      "location": "Storm beach",
+      "framing": "wide",
+      "lens_mm": 32,
+      "height": "high",
+      "move": "static",
+      "action": "Maren carries the limp Robot cradled in her arms, walking back along the beach toward the lighthouse on the point",
       "characters": [
         "Maren",
         "Robot"
       ],
-      "mood": "Protective, purposeful"
+      "mood": "Tender, determined"
     },
     {
       "number": 4,
-      "location": "Workshop",
+      "location": "Lighthouse workshop",
       "framing": "medium",
-      "camera": "Over-the-shoulder from beside the window, 50mm lens, slow lateral slide.",
-      "action": "Maren, glasses on, opens the Robot's chest panel on the workbench and works inside with a small screwdriver and soldering iron, oiling its joints.",
+      "lens_mm": 45,
+      "height": "eye",
+      "move": "static",
+      "action": "Maren, reading glasses on, leans over the workbench under the lamp, tightening a screw in the Robot's open chest panel with a small screwdriver while it lies motionless",
       "characters": [
         "Maren",
         "Robot"
@@ -79,26 +87,30 @@
     },
     {
       "number": 5,
-      "location": "Lantern gallery",
-      "framing": "close-up",
-      "camera": "Tight on the Robot's head, eye level, 85mm lens, static.",
-      "action": "The Robot's lens eye flickers and glows amber; it slowly lifts its head and turns toward the sea as the lighthouse beam passes over it.",
+      "location": "Lighthouse workshop",
+      "framing": "extreme close-up",
+      "lens_mm": 100,
+      "height": "eye",
+      "move": "push in",
+      "action": "The Robot's glass eyes flicker and light up warm amber as it switches on, its head turning slightly toward Maren",
       "characters": [
         "Robot"
       ],
-      "mood": "Magical, hushed awakening"
+      "mood": "Wonder, a small miracle"
     },
     {
       "number": 6,
-      "location": "Lantern gallery",
+      "location": "Lighthouse gallery",
       "framing": "wide",
-      "camera": "From behind, slightly high angle, 28mm lens, slow pull back.",
-      "action": "Maren sits on the balcony floor against the glass with the Robot beside her; both look out at the dark sea as the beam sweeps above them, and the Robot leans gently against her arm.",
+      "lens_mm": 30,
+      "height": "eye",
+      "move": "pull out",
+      "action": "Maren and the Robot stand side by side at the railing, seen from behind, both looking out at the night sea as the lighthouse beam sweeps overhead; the Robot leans gently against her leg",
       "characters": [
         "Maren",
         "Robot"
       ],
-      "mood": "Peaceful, companionship, bittersweet warmth"
+      "mood": "Peaceful companionship, bittersweet calm"
     }
   ]
 }

@@ -10,7 +10,7 @@ def board(**changes):
         "characters": [{"name": "Ana", "look": "60s, grey bun", "clothing": "yellow raincoat"}],
         "locations": [{"name": "Beach", "description": "empty beach", "light": "overcast"}],
         "shots": [
-            {"number": 1, "location": "Beach", "framing": "wide", "camera": "eye level, 35mm", "action": "Ana walks",
+            {"number": 1, "location": "Beach", "framing": "wide", "lens_mm": 35, "height": "eye", "move": "static", "action": "Ana walks",
              "characters": ["Ana"], "mood": "calm"},
         ],
     }
@@ -42,6 +42,12 @@ def test_unknown_location():
 
 def test_bad_framing():
     shot = board()["shots"][0] | {"framing": "drone"}
+    with pytest.raises(ValidationError):
+        Storyboard.model_validate(board(shots=[shot]))
+
+
+def test_bad_lens():
+    shot = board()["shots"][0] | {"lens_mm": 5}
     with pytest.raises(ValidationError):
         Storyboard.model_validate(board(shots=[shot]))
 

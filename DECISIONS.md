@@ -80,3 +80,8 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **How:** a POST to fal's synchronous endpoint returns the image URLs, and we download them. Reference images are sent inline as data URIs, so there's no upload step. Sizes are fixed at ~1 megapixel per aspect ratio (1344×768, 768×1344, 1024×1024), so every image costs about the same. A `.json` file next to each image records prompt, seed, references and timings, so it can be reproduced and compared.
 - **Why:** same style as the planner (plain `requests`, ~40 lines). Klein 9B answers in ~1 s, so the synchronous endpoint is enough. First test: text-only and with a reference image both worked; the robot stayed the same across two scenes.
 - **Rejected:** the `fal-client` package. Its queue and upload helpers aren't needed for second-long jobs.
+
+## 19. Shot camera as parts: framing, lens in mm, height, one move
+- **Why:** with free text the plan could say "medium" and "static wide" for the same shot. Separate fields with fixed choices can't contradict each other, and the image prompt can use them directly. The planner gets two rules: lens by framing (wide 24–35 mm, medium 40–50, close-up 65–85, extreme close-up 100+), and one move per shot, only with a reason.
+- **Source:** the camera-language rules in [ai-filmmaking-camera-control-seedance-2-5](https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5/blob/main/docs/camera-language.md) (MIT), simplified. We took the vocabulary, not the code.
+- **Result:** Qwen and Claude both followed the lens rule on the first run.
