@@ -55,3 +55,7 @@ One entry per technical choice: what we chose, why, and what we rejected.
 ## 12. `requirements.txt` + `.venv`
 - **Why:** the simplest setup that anyone knows.
 - **Rejected:** poetry/uv/pyproject packaging. Nothing here gets published as a package.
+
+## 13. Same steps as a real paid run: batch → human pick → fix edit
+- **Why:** a full paid run (Nov 2026) did casting x4 → pick → wardrobe → sheet → fix edit, and location x8 → pick → fix edit. Copying those steps (not the prompts) makes the comparison fair.
+- **Rejected:** one blind command with no picks. The paid side has a human choosing at each step, so the free side gets one too.
