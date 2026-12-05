@@ -1,10 +1,11 @@
-"""Brief -> Storyboard, using an open model on OpenRouter.
+"""Brief -> Storyboard, using an open model on OpenRouter (or Claude, as a baseline).
 
-Try it:  python -m wishove.planner briefs/lighthouse.md [--model anthropic/claude-opus-5.5]
+Try it:  python -m wishove.planner briefs/lighthouse.md [--model claude-opus-5-5]
 """
 import argparse
 import json
 import os
+import subprocess
 from pathlib import Path
 
 import requests
@@ -19,7 +20,8 @@ DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 # Open models that fit the target PC (DECISIONS #4).
 ALLOWED = {DEFAULT_MODEL, "google/gemma-4-26b-a4b-it", "openai/gpt-oss-20b", "mistralai/mistral-small-2603"}
 # Closed model, only to measure how much a stronger planner adds (DECISIONS #4).
-BASELINE = {"anthropic/claude-opus-5.5"}
+# Runs through Claude Code's headless mode, so it uses your Claude plan, not an API key (DECISIONS #17).
+BASELINE = {"claude-opus-5-5"}
 
 SYSTEM = """You plan storyboards for short films. Return only the JSON the schema asks for.
 Rules:
@@ -38,6 +40,8 @@ def messages(brief: Brief) -> list[dict]:
 
 
 def ask(model: str, msgs: list[dict]) -> str:
+    if model in BASELINE:
+        return ask_claude_code(model, msgs)
     load_dotenv()
     response = requests.post(URL, timeout=300, headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"}, json={
         "model": model,
@@ -48,6 +52,21 @@ def ask(model: str, msgs: list[dict]) -> str:
     })
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
+
+
+def ask_claude_code(model: str, msgs: list[dict]) -> str:
+    # The CLI takes one prompt, so earlier turns (a failed answer + the error) are written into it.
+    prompt = "\n\n".join(f"[{m['role']}]\n{m['content']}" for m in msgs[1:])
+    result = subprocess.run(
+        ["claude", "-p", "--model", model, "--output-format", "json",
+         "--system-prompt", msgs[0]["content"], "--json-schema", json.dumps(Storyboard.model_json_schema()),
+         # No tools, MCP servers or skills: a plain model call with ~3k tokens of overhead.
+         "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"],
+        input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=600, check=True)
+    reply = json.loads(result.stdout)
+    if reply["is_error"]:
+        raise RuntimeError(f"claude -p failed: {reply.get('result')}")
+    return json.dumps(reply["structured_output"])
 
 
 def plan(brief: Brief, model: str = DEFAULT_MODEL, tries: int = 2) -> Storyboard:

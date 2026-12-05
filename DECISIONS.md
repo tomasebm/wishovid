@@ -71,6 +71,7 @@ One entry per technical choice: what we chose, why, and what we rejected.
 ## 16. Schema change after the first real run: several locations, field descriptions
 - **Why:** the first plan squeezed a beach, a workbench and a lamp room into one "location", and mixed clothing into `look`. Now there's a list of locations and each shot names one. The field descriptions go into the JSON schema, so the model reads them. The second run separated both correctly.
 
-## 17. Claude baseline: `anthropic/claude-opus-5.5` through OpenRouter
-- **Why:** the current top Claude model, through the same API and code path, so the only thing that changes is the model name. First comparison: `benchmark/planner/lighthouse/notes.md`.
-- **Rejected:** the Anthropic SDK with a second key. It's the better choice for a Claude-only app, but here it would mean two code paths for one comparison.
+## 17. Claude baseline: `claude-opus-5-5` through Claude Code's headless mode
+- **How:** `claude -p --json-schema ...` with no tools, MCP servers or skills (~3k tokens of overhead per call). The JSON comes back already checked against the schema.
+- **Why:** it runs on a Claude subscription (Pro/Max), so no API key is needed. Same model, same schema, same retry, so only the model changes.
+- **Rejected:** the Anthropic SDK (needs an API key) and Claude through OpenRouter (pay per token on top of the subscription).
