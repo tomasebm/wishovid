@@ -8,9 +8,9 @@ def board(**changes):
     data = {
         "title": "Test",
         "characters": [{"name": "Ana", "look": "60s, grey bun", "clothing": "yellow raincoat"}],
-        "location": {"name": "Beach", "description": "empty beach", "light": "overcast"},
+        "locations": [{"name": "Beach", "description": "empty beach", "light": "overcast"}],
         "shots": [
-            {"number": 1, "framing": "wide", "camera": "eye level, 35mm", "action": "Ana walks",
+            {"number": 1, "location": "Beach", "framing": "wide", "camera": "eye level, 35mm", "action": "Ana walks",
              "characters": ["Ana"], "mood": "calm"},
         ],
     }
@@ -31,6 +31,12 @@ def test_unknown_character():
 def test_bad_numbering():
     shot = board()["shots"][0] | {"number": 2}
     with pytest.raises(ValidationError, match="numbered 1"):
+        Storyboard.model_validate(board(shots=[shot]))
+
+
+def test_unknown_location():
+    shot = board()["shots"][0] | {"location": "Moon"}
+    with pytest.raises(ValidationError, match="unknown location"):
         Storyboard.model_validate(board(shots=[shot]))
 
 

@@ -59,3 +59,14 @@ One entry per technical choice: what we chose, why, and what we rejected.
 ## 13. Same steps as a real paid run: batch → human pick → fix edit
 - **Why:** a full paid run (Nov 2026) did casting x4 → pick → wardrobe → sheet → fix edit, and location x8 → pick → fix edit. Copying those steps (not the prompts) makes the comparison fair.
 - **Rejected:** one blind command with no picks. The paid side has a human choosing at each step, so the free side gets one too.
+
+## 14. Planner calls OpenRouter with plain `requests`
+- **Why:** one POST you can read top to bottom: model, messages, JSON schema. `provider.require_parameters` sends the call only to providers that support structured output.
+- **Rejected:** the OpenAI SDK pointed at OpenRouter. It works, but hides the request behind a client.
+
+## 15. One retry, showing the model its own error
+- **Why:** if the JSON fails validation, the error message goes back to the model and it tries once more. That fixes most mistakes and costs one extra call at most.
+- **Rejected:** silent retries with the same prompt. They repeat the same mistake.
+
+## 16. Schema change after the first real run: several locations, field descriptions
+- **Why:** the first plan squeezed a beach, a workbench and a lamp room into one "location", and mixed clothing into `look`. Now there's a list of locations and each shot names one. The field descriptions go into the JSON schema, so the model reads them. The second run separated both correctly.
