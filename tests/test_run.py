@@ -26,6 +26,7 @@ def fake(tmp_path, monkeypatch):
     monkeypatch.setattr(main.character, "sheet", lambda c, out, pick, wardrobe: touch(out / "sheet-v1-01.png"))
     monkeypatch.setattr(main.location, "options", lambda brief, loc, out: touch(*(out / f"option-0{i}.png" for i in range(1, 9))))
     monkeypatch.setattr(main, "generate", lambda prompt, folder, name, aspect, refs, first: touch(folder / f"{name}-{first:02d}.png"))
+    monkeypatch.setattr(main, "make_storyboard", lambda brief, board, run_dir: touch(run_dir / "storyboard.png", run_dir / "storyboard.html"))
     return Path("outputs/b-m")
 
 

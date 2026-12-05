@@ -105,3 +105,8 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **Why:** no state file or database to keep in sync: the files are the state. Re-running is always safe, and nothing paid runs twice. The test replaces every paid call with a fake that writes files.
 - **Rejected:** an interactive prompt that waits for input. You can't script it, and closing the terminal loses your place.
 - **Seen:** `--redo 2` on the lighthouse shot 2 gave the same duplicate robot again. The action shows only the robot's buried head while its reference shows the whole robot, so the model draws both. A redo can't fix a mismatch like that; the plan's wording has to say what is visible.
+
+## 24. Storyboard output: a Pillow contact sheet and one static HTML page
+- **How:** `storyboard.png` puts the newest take of each shot in a numbered 3-column grid. `storyboard.html` is one file with relative image links: every shot with framing, lens, height, move, action and mood, then the character sheets and location picks. All text is HTML-escaped. `run` builds both at the end.
+- **Why:** static files open anywhere (a browser, GitHub Pages) with no server. Pillow is a plain Python install.
+- **Rejected:** ffmpeg for the contact sheet (an external program, and its text drawing crashed here without a font config), and a web framework or template engine for one page.

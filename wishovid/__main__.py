@@ -17,6 +17,7 @@ from wishovid.images import generate
 from wishovid.planner import DEFAULT_MODEL, plan
 from wishovid.schema import Storyboard
 from wishovid.shots import asset_refs, shot_prompt, shot_refs
+from wishovid.storyboard import make_storyboard
 
 
 def stop(message: str, command: str):
@@ -77,7 +78,8 @@ def run(brief_path: str, model: str, pick: int | None, wardrobe: str, redo: int 
         generate(shot_prompt(brief, board, shot, refs), shots_dir, f"shot-{shot.number:02d}", brief.aspect,
                  refs=shot_refs(board, shot, refs), first=len(existing) + 1)
         print(f"shot {shot.number}: take {len(existing) + 1}")
-    print(f"\nDone: {shots_dir}. To redo a shot:  {again} --redo N")
+    png, page = make_storyboard(brief, board, run_dir)  # uses the newest take of each shot
+    print(f"\nDone: {page} and {png}. To redo a shot:  {again} --redo N")
 
 
 if __name__ == "__main__":
