@@ -15,7 +15,8 @@ from wishovid.schema import Location, Storyboard
 
 
 def location_prompt(loc: Location, look: str) -> str:
-    return (f"Empty location, no people, no animals. Wide establishing view, eye-level camera, 28 mm lens. "
+    return (f"Empty location, no people, no animals. Wide view from inside the place, standing where a person would stand, "
+            "eye-level camera, 28 mm lens. "
             f"{loc.description} Light: {loc.light} {look or 'Cinematic still'}. "
             "No text, no lettering on signs, no logos.")
 

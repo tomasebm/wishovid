@@ -11,6 +11,7 @@ BEACH = Location(name="Storm Beach", description="Grey sand, kelp.", light="Over
 def test_prompt_is_empty_and_textless():
     p = location.location_prompt(BEACH, "35mm film")
     assert "no people" in p and "Grey sand, kelp." in p and "no lettering" in p
+    assert "inside the place" in p and "establishing" not in p  # "establishing" pulled the camera outside (DECISIONS #25)
 
 
 def test_folder_name():

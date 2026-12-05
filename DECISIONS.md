@@ -111,10 +111,7 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **Why:** static files open anywhere (a browser, GitHub Pages) with no server. Pillow is a plain Python install.
 - **Rejected:** ffmpeg for the contact sheet (an external program, and its text drawing crashed here without a font config), and a web framework or template engine for one page.
 
-## 25. Publishing the paid side: allowed, with four rules (Higgsfield terms, updated Oct 23, 2026)
-Source: [higgsfield.ai/terms](https://higgsfield.ai/terms), read Dec 5, 2026. This is our reading, not legal advice.
-- **Allowed:** the user owns their outputs and may publish them (§4.4: the company "does not claim ownership of any of your Inputs or Outputs"). No clause restricts benchmarks or published comparisons.
-- **Rule 1, no tuning on paid outputs:** §5.1(iii) forbids using outputs "to develop, modify, fine-tune, distill, or improve any products or services that compete with the Service", and §5.2(iv) forbids training any model on them. So paid outputs are used **only** in the final comparison. They are never inputs or references, never used to tune prompts, and never training data for the free pipeline.
-- **Rule 2, name without implying endorsement:** a plain factual mention ("compared against Higgsfield") is fine. No logo, nothing suggesting sponsorship or affiliation (§11.8, which applies to MCP access), and the README says we aren't affiliated.
-- **Rule 3, label as AI-generated:** §5.5 and §5.2(xi). Never present outputs as human-made, and keep their watermarks and provenance data (§4.1, §6.4).
-- **Rule 4, rights clearance:** §13.2 makes the user responsible for rights in what they publish. Our briefs use only original characters and places.
+## 25. Prompt fixes: say what part of a character shows; shoot locations from inside
+- **How:** a planner rule (and the `action` field description): if only part of a character is in frame, the action says which part shows and that the rest is not visible. The location prompt asks for a wide view from inside the place, where a person would stand, instead of an "establishing view".
+- **Why:** lighthouse shot 2 drew the robot twice: the action showed only its buried head while its sheet shows the whole robot (#23). And 6 of 8 gallery options showed the lighthouse top from outside, because "establishing view" pulls the camera out (#21).
+- **Rejected:** fixing it per shot with `--redo` or fix edits (the mismatch is in the wording, so it comes back), and a separate "visible" field in the schema (one more field for every model to fill, for a rare case).

@@ -31,7 +31,7 @@ class Shot(Strict):
     height: Literal["ground", "low", "eye", "high", "overhead"]
     move: Literal["static", "push in", "pull out", "pan", "tilt", "track", "orbit", "crane", "handheld"] = Field(
         description="Exactly one move. Static unless the move has a reason.")
-    action: str = Field(description="Who does what. Appearance is not an action.")
+    action: str = Field(description="Who does what, and which part of a character shows if only part is in frame. Appearance is not an action.")
     characters: list[str] = Field(description="Names of declared characters visible in the shot.")
     mood: str
 
