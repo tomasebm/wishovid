@@ -1,0 +1,6 @@
+{
+  "images": 19,
+  "cost_usd": 0.19,
+  "inference_s": 12.6,
+  "note": "fal.ai Flux2 Klein 9B, ~$0.01/image; every image of the run: casting, sheets, location options, shots (one take each)"
+}

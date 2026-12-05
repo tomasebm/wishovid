@@ -29,10 +29,10 @@ def takes(folder: Path, number: int) -> list[Path]:
     return sorted(folder.glob(f"shot-{number:02d}-*.png"))
 
 
-def run(brief_path: str, model: str, pick: int | None, wardrobe: str, redo: int | None):
+def run(brief_path: str, model: str, pick: int | None, wardrobe: str, redo: int | None, out: str | None = None):
     brief = load_brief(brief_path)
-    run_dir = Path("outputs") / f"{Path(brief_path).stem}-{model.replace('/', '_')}"
-    again = f"python -m wishovid run {brief_path} --model {model}"
+    run_dir = Path(out) if out else Path("outputs") / f"{Path(brief_path).stem}-{model.replace('/', '_')}"
+    again = f"python -m wishovid run {brief_path} --model {model}" + (f" --out {out}" if out else "")
 
     # 1. Plan
     plan_path = run_dir / "plan.json"
@@ -90,5 +90,6 @@ if __name__ == "__main__":
     args.add_argument("--pick", type=int)
     args.add_argument("--wardrobe", default="", help="only with a casting pick; default is the plan's clothing")
     args.add_argument("--redo", type=int)
+    args.add_argument("--out", help="run folder (default outputs/<brief>-<model>)")
     args = args.parse_args()
-    run(args.brief, args.model, args.pick, args.wardrobe, args.redo)
+    run(args.brief, args.model, args.pick, args.wardrobe, args.redo, args.out)

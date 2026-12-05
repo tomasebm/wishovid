@@ -1,0 +1,123 @@
+{
+  "title": "The lighthouse robot",
+  "characters": [
+    {
+      "name": "Maren",
+      "look": "Woman in her mid sixties, lean and weathered, about 1.65 m tall, upright posture. Long oval face with deep crow's feet, light olive skin reddened by wind, pale grey-blue eyes, thin lips. Silver-grey hair, shoulder length, tied in a low loose ponytail with stray strands. Strong veined hands with short nails.",
+      "clothing": "Faded mustard-orange oilskin raincoat, hip length, open over a thick cream cable-knit wool sweater; dark navy wool trousers tucked into black rubber knee-high boots; a dark teal knitted scarf wound loosely round her neck. No hat, no jewellery."
+    },
+    {
+      "name": "Bolt",
+      "look": "Small robot about 40 cm tall, the size of a toddler. Rounded box-shaped torso of riveted sheet metal, once teal-painted, now mostly flaked to orange-brown rust. Dome-shaped head on a short ribbed neck, with two round glass lens eyes that glow soft warm amber when on and are dull grey when off. Thin jointed arms ending in three-fingered pincer hands, short stubby legs with flat rectangular feet. A small dented antenna with a ball tip on top of the head.",
+      "clothing": "Nothing worn. A frayed length of greenish seaweed caught around its left arm in every shot until the repair; after repair, the seaweed is gone and patches of fresh bright-copper metal show on the chest and left arm."
+    }
+  ],
+  "locations": [
+    {
+      "name": "Storm beach",
+      "description": "Wide grey-sand beach the morning after a storm, strewn with tangled kelp, driftwood and broken shells. Low dunes with pale marram grass on one side, a churning grey-green sea with white foam on the other. A white stone lighthouse with a red-banded top stands on a rocky point in the distance.",
+      "light": "Flat overcast daylight under heavy slate clouds, soft shadowless light, muted teal sea and sky against warm sandy tones."
+    },
+    {
+      "name": "Lighthouse workshop",
+      "description": "Cramped round ground-floor room of the lighthouse with whitewashed curved stone walls. A heavy scarred wooden workbench under a small deep-set window, covered with hand tools, jars of screws, a soldering iron, coils of copper wire, oil cans and rags. A hanging green-shaded lamp above the bench, coats on pegs, a spiral iron staircase rising at the edge.",
+      "light": "Grey overcast daylight from the small window mixing with the warm orange pool of the green-shaded work lamp."
+    },
+    {
+      "name": "Lantern gallery",
+      "description": "Narrow iron balcony with a waist-high railing circling the top of the lighthouse, just outside the glazed lantern room. Beyond the railing, the dark open sea stretching to the horizon under a cloudy night sky with a faint break of moonlight.",
+      "light": "Night: cool deep-teal moonlit darkness, with a warm orange glow spilling from the lantern room behind and the slow sweep of the lighthouse beam across the clouds."
+    }
+  ],
+  "shots": [
+    {
+      "number": 1,
+      "location": "Storm beach",
+      "framing": "wide",
+      "lens_mm": 28,
+      "height": "eye",
+      "move": "track",
+      "action": "Maren walks slowly along the tideline from left to right, scanning the debris at her feet, the lighthouse small on the point behind her. The camera tracks alongside her to follow the walk.",
+      "characters": [
+        "Maren"
+      ],
+      "partly_visible": [],
+      "mood": "Quiet, lonely, aftermath of the storm"
+    },
+    {
+      "number": 2,
+      "location": "Storm beach",
+      "framing": "close-up",
+      "lens_mm": 75,
+      "height": "low",
+      "move": "push in",
+      "action": "In the wet grey sand, only the upper half of Bolt shows: a rusty orange-brown dome head with a dented ball-tipped antenna, two dull grey round glass eyes, and one thin rusted arm with frayed green seaweed wrapped around it. The torso, legs and the rest of the body are buried in sand and not visible. The camera pushes in as the discovery lands.",
+      "characters": [
+        "Bolt"
+      ],
+      "partly_visible": [
+        "Bolt"
+      ],
+      "mood": "Curious, a small mystery"
+    },
+    {
+      "number": 3,
+      "location": "Storm beach",
+      "framing": "medium",
+      "lens_mm": 45,
+      "height": "eye",
+      "move": "static",
+      "action": "Maren kneels in the sand and lifts the limp, switched-off Bolt free, holding it against her chest with both arms, sand pouring off its feet; she looks down at its grey eyes.",
+      "characters": [
+        "Maren",
+        "Bolt"
+      ],
+      "partly_visible": [],
+      "mood": "Tender, protective"
+    },
+    {
+      "number": 4,
+      "location": "Lighthouse workshop",
+      "framing": "medium",
+      "lens_mm": 50,
+      "height": "high",
+      "move": "static",
+      "action": "Maren, raincoat hung on a peg behind her, sits at the workbench under the hanging lamp, working a small screwdriver into the open chest panel of Bolt, who lies switched off on the bench among tools and copper wire.",
+      "characters": [
+        "Maren",
+        "Bolt"
+      ],
+      "partly_visible": [],
+      "mood": "Focused, patient, warm"
+    },
+    {
+      "number": 5,
+      "location": "Lighthouse workshop",
+      "framing": "extreme close-up",
+      "lens_mm": 100,
+      "height": "eye",
+      "move": "push in",
+      "action": "Bolt's round glass eyes, set in its rust-and-fresh-copper head, flicker from dull grey to a soft warm amber glow. The camera pushes in as it comes to life.",
+      "characters": [
+        "Bolt"
+      ],
+      "partly_visible": [],
+      "mood": "Wonder, a spark of life"
+    },
+    {
+      "number": 6,
+      "location": "Lantern gallery",
+      "framing": "wide",
+      "lens_mm": 32,
+      "height": "eye",
+      "move": "pull out",
+      "action": "Seen from behind, Maren stands at the railing with Bolt standing on the iron ledge beside her, its amber eyes glowing; both look out at the dark sea as the lighthouse beam sweeps overhead. The camera pulls out to reveal the vast night sea around them.",
+      "characters": [
+        "Maren",
+        "Bolt"
+      ],
+      "partly_visible": [],
+      "mood": "Peaceful companionship, bittersweet calm"
+    }
+  ]
+}

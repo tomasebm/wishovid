@@ -1,0 +1,95 @@
+{
+  "title": "The copper kettle",
+  "characters": [
+    {
+      "name": "Pourer",
+      "look": "Adult hands only: slim, medium-light skin with a warm undertone, short clean unpolished nails, no rings or jewellery.",
+      "clothing": "Cream knitted wool sweater, cuffs loose at the wrists; nothing else visible."
+    }
+  ],
+  "locations": [
+    {
+      "name": "Kitchen counter",
+      "description": "A pale honed limestone kitchen counter in cream and warm grey, running under a tall plain window with thin white frames. On the counter stands a hand-hammered copper kettle with a dimpled, glowing surface, a curved spout and an arched natural oak handle, no brand or lettering. Beside it sits a plain white porcelain cup with no pattern. Behind them a soft-focus cream plaster wall and a small linen towel folded on the counter. Uncluttered, clean, no text anywhere.",
+      "light": "Sunrise: soft low golden window light rakes across the counter from the left, starting cool and dim and warming to honey-gold; gentle shadows, warm copper highlights, cream tones."
+    }
+  ],
+  "shots": [
+    {
+      "number": 1,
+      "location": "Kitchen counter",
+      "framing": "wide",
+      "lens_mm": 28,
+      "height": "eye",
+      "move": "static",
+      "action": "The empty counter sits in early cool dawn light; the copper kettle and the white cup wait side by side as the first pale golden band of sunlight creeps in from the window across the stone.",
+      "characters": [],
+      "partly_visible": [],
+      "mood": "Quiet, still, anticipatory"
+    },
+    {
+      "number": 2,
+      "location": "Kitchen counter",
+      "framing": "close-up",
+      "lens_mm": 85,
+      "height": "low",
+      "move": "track",
+      "action": "The camera tracks slowly along the kettle's hammered copper body as the rising sunlight sweeps over it, each dimple catching a warm highlight in turn; the oak handle glows honey-coloured.",
+      "characters": [],
+      "partly_visible": [],
+      "mood": "Warm, tactile, awakening"
+    },
+    {
+      "number": 3,
+      "location": "Kitchen counter",
+      "framing": "extreme close-up",
+      "lens_mm": 105,
+      "height": "eye",
+      "move": "static",
+      "action": "The tip of the copper spout, backlit by golden window light; the first thin wisps of white steam curl out and drift upward.",
+      "characters": [],
+      "partly_visible": [],
+      "mood": "Delicate, intimate"
+    },
+    {
+      "number": 4,
+      "location": "Kitchen counter",
+      "framing": "close-up",
+      "lens_mm": 75,
+      "height": "eye",
+      "move": "push in",
+      "action": "The kettle comes to the boil and whistles: a strong jet of steam bursts from the spout and billows into the sunlight, the lid trembling slightly; the camera pushes in toward the spout.",
+      "characters": [],
+      "partly_visible": [],
+      "mood": "Lively, rising energy"
+    },
+    {
+      "number": 5,
+      "location": "Kitchen counter",
+      "framing": "medium",
+      "lens_mm": 50,
+      "height": "eye",
+      "move": "static",
+      "action": "Two hands enter from the right: slim, medium-light-skinned hands with short bare nails and cream knitted wool cuffs at the wrists; the rest of the person is out of frame and not visible. One hand grips the oak handle and tilts the copper kettle, pouring a clear stream of steaming water into the white cup.",
+      "characters": [
+        "Pourer"
+      ],
+      "partly_visible": [
+        "Pourer"
+      ],
+      "mood": "Calm, graceful, ritual"
+    },
+    {
+      "number": 6,
+      "location": "Kitchen counter",
+      "framing": "close-up",
+      "lens_mm": 85,
+      "height": "high",
+      "move": "static",
+      "action": "The plain white cup, now full of hot water, sits on the sunlit stone with steam rising and curling through the golden light; the copper kettle rests softly out of focus behind it.",
+      "characters": [],
+      "partly_visible": [],
+      "mood": "Serene, warm, satisfying"
+    }
+  ]
+}

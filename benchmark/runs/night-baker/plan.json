@@ -1,0 +1,107 @@
+{
+  "title": "The night baker",
+  "characters": [
+    {
+      "name": "Leo",
+      "look": "Young man, about 25, lean build, medium height. Olive skin, short dark brown wavy hair pushed back, light stubble, dark brown eyes, straight nose, small scar on left eyebrow. Strong hands with a light dusting of flour on his forearms.",
+      "clothing": "Plain white short-sleeved cotton t-shirt, a long faded navy-blue canvas apron tied at the waist and neck, dusted with flour, charcoal work trousers, black leather work shoes. A folded white cloth tucked into the apron string on his right hip."
+    }
+  ],
+  "locations": [
+    {
+      "name": "Corner bakery",
+      "description": "Small old corner bakery. Worn wooden workbench in the centre, thick with flour, metal dough scraper and a stack of linen-lined proofing baskets on it. Back wall holds an arched brick oven with a black iron door and a glowing wood fire inside, a long wooden peel leaning beside it. Wooden racks with empty cooling trays. Large front window with a plain wooden frame looks onto a quiet cobbled street with dark shuttered buildings opposite; no signs or lettering anywhere.",
+      "light": "Before dawn: warm amber tungsten from a single hanging bulb and orange firelight from the oven, against deep blue night outside the window; in the final moments the street outside turns pale cold blue with first light."
+    }
+  ],
+  "shots": [
+    {
+      "number": 1,
+      "location": "Corner bakery",
+      "framing": "wide",
+      "lens_mm": 28,
+      "height": "eye",
+      "move": "static",
+      "action": "Leo stands alone at the floury workbench under the hanging bulb, kneading a large mound of dough with both hands; the brick oven glows behind him and the window shows the dark blue street.",
+      "characters": [
+        "Leo"
+      ],
+      "partly_visible": [],
+      "mood": "Quiet, solitary, warm against the night"
+    },
+    {
+      "number": 2,
+      "location": "Corner bakery",
+      "framing": "close-up",
+      "lens_mm": 85,
+      "height": "high",
+      "move": "static",
+      "action": "Only Leo's hands and bare forearms are in frame, olive skin dusted with white flour, the edge of a white cotton sleeve at the top of frame; the rest of him is not visible. The hands push, fold and turn pale dough on the floury wooden bench.",
+      "characters": [
+        "Leo"
+      ],
+      "partly_visible": [
+        "Leo"
+      ],
+      "mood": "Rhythmic, tactile, meditative"
+    },
+    {
+      "number": 3,
+      "location": "Corner bakery",
+      "framing": "medium",
+      "lens_mm": 50,
+      "height": "eye",
+      "move": "static",
+      "action": "Leo cuts the dough with the metal scraper, rounds each piece into a tight loaf and sets them in the linen-lined proofing baskets, a faint focused smile on his face.",
+      "characters": [
+        "Leo"
+      ],
+      "partly_visible": [],
+      "mood": "Careful, absorbed craft"
+    },
+    {
+      "number": 4,
+      "location": "Corner bakery",
+      "framing": "medium",
+      "lens_mm": 45,
+      "height": "low",
+      "move": "static",
+      "action": "Leo opens the black iron oven door and slides a row of loaves off the long wooden peel into the fire-lit brick oven, orange glow lighting his face and apron.",
+      "characters": [
+        "Leo"
+      ],
+      "partly_visible": [],
+      "mood": "Warm, ritual, glowing"
+    },
+    {
+      "number": 5,
+      "location": "Corner bakery",
+      "framing": "close-up",
+      "lens_mm": 75,
+      "height": "eye",
+      "move": "push in",
+      "action": "Only Leo's flour-dusted olive hands are in frame, the edge of the navy canvas apron behind them; the rest of him is not visible. The hands break open a dark golden crusty loaf fresh from the oven, steam rising from the soft white crumb. The push in lands on the steam as the bread is revealed.",
+      "characters": [
+        "Leo"
+      ],
+      "partly_visible": [
+        "Leo"
+      ],
+      "mood": "Anticipation, reward"
+    },
+    {
+      "number": 6,
+      "location": "Corner bakery",
+      "framing": "wide",
+      "lens_mm": 32,
+      "height": "eye",
+      "move": "pull out",
+      "action": "Leo tastes a piece of the bread and breaks into a slow smile, standing by the workbench with cooling loaves on the racks; the camera pulls back to reveal the front window where the empty street outside has turned pale blue with first light.",
+      "characters": [
+        "Leo"
+      ],
+      "partly_visible": [],
+      "mood": "Quiet joy, new day, amber inside meeting blue dawn"
+    }
+  ]
+}
