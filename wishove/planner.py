@@ -1,10 +1,10 @@
 """Brief -> Storyboard, using an open model on OpenRouter.
 
-Try it:  python -m wishove.planner briefs/lighthouse.md
+Try it:  python -m wishove.planner briefs/lighthouse.md [--model anthropic/claude-opus-5.5]
 """
+import argparse
 import json
 import os
-import sys
 from pathlib import Path
 
 import requests
@@ -18,6 +18,8 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 # Open models that fit the target PC (DECISIONS #4).
 ALLOWED = {DEFAULT_MODEL, "google/gemma-4-26b-a4b-it", "openai/gpt-oss-20b", "mistralai/mistral-small-2603"}
+# Closed model, only to measure how much a stronger planner adds (DECISIONS #4).
+BASELINE = {"anthropic/claude-opus-5.5"}
 
 SYSTEM = """You plan storyboards for short films. Return only the JSON the schema asks for.
 Rules:
@@ -49,8 +51,8 @@ def ask(model: str, msgs: list[dict]) -> str:
 
 
 def plan(brief: Brief, model: str = DEFAULT_MODEL, tries: int = 2) -> Storyboard:
-    if model not in ALLOWED:
-        raise ValueError(f"{model} is not an allowed model: {sorted(ALLOWED)}")
+    if model not in ALLOWED | BASELINE:
+        raise ValueError(f"{model} is not an allowed model: {sorted(ALLOWED | BASELINE)}")
     msgs = messages(brief)
     for _ in range(tries):
         answer = ask(model, msgs)
@@ -68,8 +70,11 @@ def plan(brief: Brief, model: str = DEFAULT_MODEL, tries: int = 2) -> Storyboard
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1])
-    model = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_MODEL
+    args = argparse.ArgumentParser()
+    args.add_argument("brief")
+    args.add_argument("--model", default=DEFAULT_MODEL)
+    args = args.parse_args()
+    path, model = Path(args.brief), args.model
     board = plan(load_brief(path), model)
     out = Path("outputs") / path.stem / f"plan-{model.replace('/', '_')}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

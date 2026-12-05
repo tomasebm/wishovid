@@ -1,0 +1,111 @@
+{
+  "title": "The Lighthouse Robot",
+  "characters": [
+    {
+      "name": "Maren",
+      "look": "Woman in her sixties, short silver-grey hair cut above the ear, deep-set grey eyes, weathered skin with wind-reddened cheeks. Stocky, slightly stooped, thick forearms. Wears a heavy charcoal-blue wool jumper with rolled cuffs, a long rust-orange oiled raincoat open over it, dark navy trousers cuffed at the ankle, and scuffed brown rubber boots. A small brass wristwatch on a leather cord hangs from her right pocket. Nothing printed or written on any of her clothing.",
+      "clothing": "Charcoal-blue wool jumper, rust-orange oiled raincoat, navy trousers, brown rubber boots, brass watch on leather cord."
+    },
+    {
+      "name": "ROBOT",
+      "look": "A knee-high domestic machine, roughly the size of a large cat, built from riveted plates in dull orange-brown rust with patches of pale teal paint showing through. Boxish barrel body, narrow shoulders, two long jointed arms ending in three-fingered clamps, tracked feet instead of legs. Its head is a squat dome with two round glass lenses set side by side like eyes, currently dark and clouded. One shoulder plate is dented inward, a frayed cable hangs from its back, and all surfaces are bare and blank without any markings or writing.",
+      "clothing": "None; riveted rusted plating, faded teal paint beneath corrosion, twin round glass eye-lenses."
+    }
+  ],
+  "locations": [
+    {
+      "name": "Storm Beach",
+      "description": "A wide empty strand of dark wet sand and sorted shingle at low tide. A torn wrack line of kelp, rope fragments, broken eelgrass and pale driftwood runs the length of the shore. Scoured sand ridges and shallow tide pools hold silk wrinkles of receding water. Beyond the shore, black rock stacks stand offshore under flat pewter cloud; behind the beach a grassless bluff of torn grey earth rises. No structures, no boats, no people. Nothing anywhere bears lettering or symbols.",
+      "light": "Flat overcast daylight, soft shadowless, muted teal sky against dull sand."
+    },
+    {
+      "name": "Lighthouse Foot — Kitchen and Stair",
+      "description": "The circular ground room inside a whitewashed stone lighthouse tower. A cast-iron stove glows at one side beneath a stubby flue, an enamelled washbasin sits on a wooden stand, and a plain round table holds a chipped mug, a tin of cold ashes and a coiled wick. A bolted iron spiral stair screws upward around the curved wall, its treads worn concave. A single tall window looks down onto the beach. Walls are scrubbed stone and peeling cream paint; every surface is smooth and bare, with no charts, posters, notices or writing of any kind.",
+      "light": "Overcast grey light through one window, warm dull orange from the stove, deep soft shadows in the stairwell."
+    },
+    {
+      "name": "Lighthouse Workbench Room",
+      "description": "A low vaulted stone chamber at the base of the tower, crowded with a broad scarred wooden workbench under a naked hanging bulb. Clamped in a vice, coils of wire, jars of bristles, files, pliers, screwdrivers, hammers and a hand-cranked grindstone arranged along the bench edge; a heap of rusted gears and stripped bearings in an enamel tray. Shelves of unlabelled oil bottles and part-finished clockwork. All tools hang in neat silhouettes with no tags or stamped numbers, and the walls carry no boards, plans or markings.",
+      "light": "Single hanging bulb mixed with weak grey window light; muted orange pool of lamplight, teal shadow in the corners."
+    },
+    {
+      "name": "Lamp Room",
+      "description": "The glazed lantern room at the top of the tower. A great faceted brass lens stands dark in a bronze cradle at the centre, ringed by a narrow iron gallery deck and a waist-high rail. Twelve rain-streaked panes wrap the room, each mullion beaded with seawater. Outside: open black sea, a low horizon, scattered stars breaking through torn cloud, and far below the foaming edge of the shingle. A folded canvas tarpaulin and a coil of rope lie in the corner. No instrument displays, no dials with figures, no signage.",
+      "light": "Night; the dark lens faintly reflecting sky, cold teal moonlight through glass, one dim orange lamp on the deck floor."
+    }
+  ],
+  "shots": [
+    {
+      "number": 1,
+      "location": "Storm Beach",
+      "framing": "extreme close-up",
+      "camera": "Locked-off macro-level shot skimming the sand, 35mm feel, shallow depth of field, slight handheld sway.",
+      "action": "Receding foam drags back off a mound of torn kelp, and ROBOT's rusted dome head is exposed for the first time; Maren's boot lands hard in the frame beside it and she drops to her knees, pushing kelp off the machine's shoulders with both hands.",
+      "characters": [
+        "Maren",
+        "ROBOT"
+      ],
+      "mood": "Post-storm bleakness turning to sudden attention."
+    },
+    {
+      "number": 2,
+      "location": "Storm Beach",
+      "framing": "medium",
+      "camera": "Slow push-in on Maren from chest height as she kneels.",
+      "action": "Maren digs the dented shoulder plate free with both hands, tips ROBOT sideways out of the sand, then grips the machine under both arms and hauls it upright against her hip while tide water swirls around her boots.",
+      "characters": [
+        "Maren",
+        "ROBOT"
+      ],
+      "mood": "Effort, stubborn tenderness."
+    },
+    {
+      "number": 3,
+      "location": "Storm Beach",
+      "framing": "wide",
+      "camera": "Static wide, low horizon, tower out of focus at the far edge of frame.",
+      "action": "Maren carries ROBOT tucked against her chest and climbs the torn bluff path away from the sea, moving toward the lighthouse; the wind pulls her coat and the loose cable from ROBOT's back streams behind.",
+      "characters": [
+        "Maren",
+        "ROBOT"
+      ],
+      "mood": "Small figure against a large empty coast."
+    },
+    {
+      "number": 4,
+      "location": "Lighthouse Foot — Kitchen and Stair",
+      "framing": "medium",
+      "camera": "Low angle looking up the spiral stair, lens tilted so the tower wall fills the background.",
+      "action": "Maren climbs the iron stairs backwards one step at a time, ROBOT clamped under one arm and its trailing cable hooked over her elbow, pausing at the turn to shoulder the machine higher before continuing upward out of frame.",
+      "characters": [
+        "Maren",
+        "ROBOT"
+      ],
+      "mood": "Claustrophobic determination, stove-warm orange against cold stone."
+    },
+    {
+      "number": 5,
+      "location": "Lighthouse Workbench Room",
+      "framing": "close-up",
+      "camera": "Overhead close-up on the bench, one slow lateral slide left to right; bulb swings gently into frame edge.",
+      "action": "Maren sets ROBOT on the bench, opens the dented shoulder plate with a flat tool, splices the frayed cable to a bare terminal with her fingers, seats a stripped gear in the housing and turns the hand crank until the twin lenses catch a flicker of light.",
+      "characters": [
+        "Maren",
+        "ROBOT"
+      ],
+      "mood": "Methodical, oily, intimate; the first spark of life."
+    },
+    {
+      "number": 6,
+      "location": "Lamp Room",
+      "framing": "medium",
+      "camera": "Static wide held long, then a very slow drift toward the glass; ends on the two of them seen from behind.",
+      "action": "ROBOT's lenses brighten to steady amber and its dome rotates toward the sea; Maren stands beside it on the gallery deck and rests one hand flat on the rail as both face the open water beyond the glass, the lens casting their reflections back at them.",
+      "characters": [
+        "Maren",
+        "ROBOT"
+      ],
+      "mood": "Quiet companionship, night opening out."
+    }
+  ]
+}

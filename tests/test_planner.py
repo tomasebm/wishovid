@@ -36,3 +36,9 @@ def test_gives_up_after_tries(monkeypatch):
     monkeypatch.setattr(planner, "ask", lambda model, msgs: "not json")
     with pytest.raises(RuntimeError, match="after 2 tries"):
         planner.plan(BRIEF)
+
+
+def test_baseline_model_is_allowed(monkeypatch):
+    monkeypatch.setattr(planner, "ask", lambda model, msgs: "not json")
+    with pytest.raises(RuntimeError):  # passes the model check, fails on the fake answer
+        planner.plan(BRIEF, model="anthropic/claude-opus-5.5")
