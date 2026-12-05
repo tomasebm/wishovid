@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wishovid blind rating</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee}
+header{padding:12px 20px;display:flex;gap:20px;align-items:center}
+#pair{display:flex;gap:12px;padding:0 20px}
+#pair figure{flex:1;margin:0;cursor:pointer;border:3px solid transparent}
+#pair figure:hover{border-color:#e9a23b}
+#pair img{width:100%;display:block}
+#action{padding:12px 20px;max-width:1100px;line-height:1.4}
+button{font-size:16px;padding:8px 16px}
+</style></head><body>
+<header><b>Which still fits the shot better?</b><span id="count"></span>
+<button onclick="pick('tie')">Tie</button><button onclick="back()">Back</button>
+<button onclick="download()">Download ratings</button></header>
+<p id="action"></p>
+<div id="pair"><figure onclick="pick('left')"><img id="left"><figcaption>A</figcaption></figure>
+<figure onclick="pick('right')"><img id="right"><figcaption>B</figcaption></figure></div>
+<script>
+const PAIRS = [{"id": "copper-kettle/4", "brief": "copper-kettle", "shot": 4, "action": "The kettle comes to the boil and whistles: a strong jet of steam bursts from the spout and billows into the sunlight, the lid trembling slightly; the camera pushes in toward the spout.", "left_side": "paid", "right_side": "free", "left": "runs/copper-kettle/paid/shot-04.jpg", "right": "runs/copper-kettle/free/shot-04.jpg"}, {"id": "copper-kettle/6", "brief": "copper-kettle", "shot": 6, "action": "The plain white cup, now full of hot water, sits on the sunlit stone with steam rising and curling through the golden light; the copper kettle rests softly out of focus behind it.", "left_side": "paid", "right_side": "free", "left": "runs/copper-kettle/paid/shot-06.jpg", "right": "runs/copper-kettle/free/shot-06.jpg"}, {"id": "copper-kettle/1", "brief": "copper-kettle", "shot": 1, "action": "The empty counter sits in early cool dawn light; the copper kettle and the white cup wait side by side as the first pale golden band of sunlight creeps in from the window across the stone.", "left_side": "free", "right_side": "paid", "left": "runs/copper-kettle/free/shot-01.jpg", "right": "runs/copper-kettle/paid/shot-01.jpg"}, {"id": "lighthouse/4", "brief": "lighthouse", "shot": 4, "action": "Maren, raincoat hung on a peg behind her, sits at the workbench under the hanging lamp, working a small screwdriver into the open chest panel of Bolt, who lies switched off on the bench among tools and copper wire.", "left_side": "free", "right_side": "paid", "left": "runs/lighthouse/free/shot-04.jpg", "right": "runs/lighthouse/paid/shot-04.jpg"}, {"id": "copper-kettle/3", "brief": "copper-kettle", "shot": 3, "action": "The tip of the copper spout, backlit by golden window light; the first thin wisps of white steam curl out and drift upward.", "left_side": "paid", "right_side": "free", "left": "runs/copper-kettle/paid/shot-03.jpg", "right": "runs/copper-kettle/free/shot-03.jpg"}, {"id": "lighthouse/5", "brief": "lighthouse", "shot": 5, "action": "Bolt's round glass eyes, set in its rust-and-fresh-copper head, flicker from dull grey to a soft warm amber glow. The camera pushes in as it comes to life.", "left_side": "free", "right_side": "paid", "left": "runs/lighthouse/free/shot-05.jpg", "right": "runs/lighthouse/paid/shot-05.jpg"}, {"id": "night-baker/3", "brief": "night-baker", "shot": 3, "action": "Leo cuts the dough with the metal scraper, rounds each piece into a tight loaf and sets them in the linen-lined proofing baskets, a faint focused smile on his face.", "left_side": "free", "right_side": "paid", "left": "runs/night-baker/free/shot-03.jpg", "right": "runs/night-baker/paid/shot-03.jpg"}, {"id": "night-baker/5", "brief": "night-baker", "shot": 5, "action": "Only Leo's flour-dusted olive hands are in frame, the edge of the navy canvas apron behind them; the rest of him is not visible. The hands break open a dark golden crusty loaf fresh from the oven, steam rising from the soft white crumb. The push in lands on the steam as the bread is revealed.", "left_side": "paid", "right_side": "free", "left": "runs/night-baker/paid/shot-05.jpg", "right": "runs/night-baker/free/shot-05.jpg"}, {"id": "night-baker/2", "brief": "night-baker", "shot": 2, "action": "Only Leo's hands and bare forearms are in frame, olive skin dusted with white flour, the edge of a white cotton sleeve at the top of frame; the rest of him is not visible. The hands push, fold and turn pale dough on the floury wooden bench.", "left_side": "free", "right_side": "paid", "left": "runs/night-baker/free/shot-02.jpg", "right": "runs/night-baker/paid/shot-02.jpg"}, {"id": "lighthouse/1", "brief": "lighthouse", "shot": 1, "action": "Maren walks slowly along the tideline from left to right, scanning the debris at her feet, the lighthouse small on the point behind her. The camera tracks alongside her to follow the walk.", "left_side": "free", "right_side": "paid", "left": "runs/lighthouse/free/shot-01.jpg", "right": "runs/lighthouse/paid/shot-01.jpg"}, {"id": "lighthouse/3", "brief": "lighthouse", "shot": 3, "action": "Maren kneels in the sand and lifts the limp, switched-off Bolt free, holding it against her chest with both arms, sand pouring off its feet; she looks down at its grey eyes.", "left_side": "free", "right_side": "paid", "left": "runs/lighthouse/free/shot-03.jpg", "right": "runs/lighthouse/paid/shot-03.jpg"}, {"id": "lighthouse/2", "brief": "lighthouse", "shot": 2, "action": "In the wet grey sand, only the upper half of Bolt shows: a rusty orange-brown dome head with a dented ball-tipped antenna, two dull grey round glass eyes, and one thin rusted arm with frayed green seaweed wrapped around it. The torso, legs and the rest of the body are buried in sand and not visible. The camera pushes in as the discovery lands.", "left_side": "paid", "right_side": "free", "left": "runs/lighthouse/paid/shot-02.jpg", "right": "runs/lighthouse/free/shot-02.jpg"}, {"id": "copper-kettle/5", "brief": "copper-kettle", "shot": 5, "action": "Two hands enter from the right: slim, medium-light-skinned hands with short bare nails and cream knitted wool cuffs at the wrists; the rest of the person is out of frame and not visible. One hand grips the oak handle and tilts the copper kettle, pouring a clear stream of steaming water into the white cup.", "left_side": "paid", "right_side": "free", "left": "runs/copper-kettle/paid/shot-05.jpg", "right": "runs/copper-kettle/free/shot-05.jpg"}, {"id": "night-baker/1", "brief": "night-baker", "shot": 1, "action": "Leo stands alone at the floury workbench under the hanging bulb, kneading a large mound of dough with both hands; the brick oven glows behind him and the window shows the dark blue street.", "left_side": "paid", "right_side": "free", "left": "runs/night-baker/paid/shot-01.jpg", "right": "runs/night-baker/free/shot-01.jpg"}, {"id": "night-baker/6", "brief": "night-baker", "shot": 6, "action": "Leo tastes a piece of the bread and breaks into a slow smile, standing by the workbench with cooling loaves on the racks; the camera pulls back to reveal the front window where the empty street outside has turned pale blue with first light.", "left_side": "paid", "right_side": "free", "left": "runs/night-baker/paid/shot-06.jpg", "right": "runs/night-baker/free/shot-06.jpg"}, {"id": "copper-kettle/2", "brief": "copper-kettle", "shot": 2, "action": "The camera tracks slowly along the kettle's hammered copper body as the rising sunlight sweeps over it, each dimple catching a warm highlight in turn; the oak handle glows honey-coloured.", "left_side": "free", "right_side": "paid", "left": "runs/copper-kettle/free/shot-02.jpg", "right": "runs/copper-kettle/paid/shot-02.jpg"}, {"id": "night-baker/4", "brief": "night-baker", "shot": 4, "action": "Leo opens the black iron oven door and slides a row of loaves off the long wooden peel into the fire-lit brick oven, orange glow lighting his face and apron.", "left_side": "paid", "right_side": "free", "left": "runs/night-baker/paid/shot-04.jpg", "right": "runs/night-baker/free/shot-04.jpg"}, {"id": "lighthouse/6", "brief": "lighthouse", "shot": 6, "action": "Seen from behind, Maren stands at the railing with Bolt standing on the iron ledge beside her, its amber eyes glowing; both look out at the dark sea as the lighthouse beam sweeps overhead. The camera pulls out to reveal the vast night sea around them.", "left_side": "free", "right_side": "paid", "left": "runs/lighthouse/free/shot-06.jpg", "right": "runs/lighthouse/paid/shot-06.jpg"}];
+const KEY = "wishovid-ratings";
+let ratings = JSON.parse(localStorage.getItem(KEY) || "{}");
+let i = 0;
+function show() {
+  while (i < PAIRS.length && ratings[PAIRS[i].id]) i++;
+  document.getElementById("count").textContent = Object.keys(ratings).length + " / " + PAIRS.length + " rated";
+  if (i >= PAIRS.length) { document.getElementById("action").textContent = "All done. Download the ratings."; return; }
+  const p = PAIRS[i];
+  document.getElementById("action").textContent = p.brief + ", shot " + p.shot + ": " + p.action;
+  document.getElementById("left").src = p.left;
+  document.getElementById("right").src = p.right;
+}
+function pick(choice) {
+  if (i >= PAIRS.length) return;
+  const p = PAIRS[i];
+  // Store the winning side's name, not left/right, so the result doesn't depend on the order shown.
+  ratings[p.id] = choice === "tie" ? "tie" : (choice === "left" ? p.left_side : p.right_side);
+  localStorage.setItem(KEY, JSON.stringify(ratings));
+  i++; show();
+}
+function back() {
+  i = Math.max(0, i - 1);
+  delete ratings[PAIRS[i].id];
+  localStorage.setItem(KEY, JSON.stringify(ratings));
+  show();
+}
+function download() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(ratings, null, 2)], {type: "application/json"}));
+  a.download = "ratings.json";
+  a.click();
+}
+show();
+</script></body></html>
