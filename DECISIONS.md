@@ -85,3 +85,7 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **Why:** with free text the plan could say "medium" and "static wide" for the same shot. Separate fields with fixed choices can't contradict each other, and the image prompt can use them directly. The planner gets two rules: lens by framing (wide 24–35 mm, medium 40–50, close-up 65–85, extreme close-up 100+), and one move per shot, only with a reason.
 - **Source:** the camera-language rules in [ai-filmmaking-camera-control-seedance-2-5](https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5/blob/main/docs/camera-language.md) (MIT), simplified. We took the vocabulary, not the code.
 - **Result:** Qwen and Claude both followed the lens rule on the first run.
+
+## 20. Casting prompt: only the character's look, no words about people or clothes
+- **Why:** the first prompt said "head and shoulders, plain t-shirt" and gave a robot head on a man. A conditional "if it wears clothes" still put a man behind the robot in 2 of 4. With only the look, all 8 options came out right. Clothes come later, at the wardrobe step.
+- **Seen:** a very detailed look (Maren) gives 4 near-identical faces. Good for consistency, but the pick matters little. If we need more variety later, the planner can write a shorter look.
