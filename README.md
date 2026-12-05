@@ -5,6 +5,33 @@
 An open-source storyboard pipeline that runs on one consumer AMD GPU: idea → shot plan → consistent stills.
 It is benchmarked side by side against a paid commercial pipeline: what do you get for free?
 
+## Results so far (free side; paid side pending)
+Three briefs, one shared shot plan, one take per shot, no cherry-picking ([DECISIONS #27](DECISIONS.md)).
+
+**The lighthouse robot** (two characters)
+![lighthouse](benchmark/runs/lighthouse/free/storyboard.jpg)
+
+**The night baker** (one character)
+![night baker](benchmark/runs/night-baker/free/storyboard.jpg)
+
+**The copper kettle** (product)
+![copper kettle](benchmark/runs/copper-kettle/free/storyboard.jpg)
+
+| Brief | Side | CLIP score (shot vs text) | Character vs its sheet | Cost | Model time |
+|---|---|---|---|---|---|
+| Lighthouse | free | 26.4 | 0.61 | $0.40 (40 images) | 28 s |
+| Night baker | free | 26.1 | 0.69 | $0.19 (19 images) | 15 s |
+| Copper kettle | free | 27.5 | n/a (hands only) | $0.19 (19 images) | 13 s |
+| All three | paid | pending | pending | pending | pending |
+
+Cost counts every image of a run (casting, sheets, location options, shots) on fal.ai's Flux2 Klein 9B. Model time is inference only, without queueing or picks. Metrics: [DECISIONS #28](DECISIONS.md); per shot in [benchmark/results.csv](benchmark/results.csv). The blind side-by-side rating ([DECISIONS #29](DECISIONS.md)) runs once the paid side is in.
+
+**Where free loses so far:**
+- **Small non-human characters drift.** The lighthouse robot changes design between shots (two antennae in shot 2), and shot 3 reads as two robot heads. It scores lowest (CLIP 21.2).
+- **Faces drift a little** across the baker's shots, but he stays recognisable (0.69 vs his sheet).
+- **Subtle changes get lost.** Kettle shots 1 and 2 ("the light comes up") came out almost the same.
+- **What holds up:** locations and light stay the same across shots, the product keeps its shape, and partly visible characters work since [DECISIONS #26](DECISIONS.md).
+
 **Status:** in progress. Tasks are in [Issues](../../issues), and every technical choice is explained in [DECISIONS.md](DECISIONS.md).
 
 ## Setup
