@@ -6,20 +6,27 @@ One entry per technical choice: what we chose, why, and what we rejected.
 - **Why:** anyone can read it without learning a framework first.
 - **Rejected:** LangChain and other agent frameworks. They add layers this pipeline doesn't need.
 
-## 2. Images through the ComfyUI HTTP API
-- **Why:** ComfyUI already runs reliably on the RX 9070 XT under Windows ROCm. The HTTP API is three calls: queue, poll, download.
-- **Rejected:** diffusers. It needs a separate PyTorch ROCm install on Windows that isn't working on this machine yet.
+## 2. For now: hosted copies of open models that fit the target PC
+- **Target PC:** RX 9070 XT (16 GB VRAM), 64 GB RAM, Ryzen 9 9950X.
+- **Rule:** we only use open-weight models that could run on that PC. Hosted APIs serve them until the PC is ready; then we switch to local inference with the same models, so results stay comparable.
+- **Why:** work starts now instead of waiting for the hardware.
+- **Rejected:** closed models (Gemini, GPT image). The free side has to be something you can run yourself.
 
-## 3. Image model: Flux2 Klein Turbo (GGUF)
-- **Why:** it already runs locally (~67 s per still), fits in 16 GB VRAM, and accepts reference images, which we need for character consistency.
-- **Rejected:** SDXL. Lower prompt adherence, and consistency would need extra adapters.
+## 3. Images: Flux2 Klein 9B on fal.ai
+- **Endpoints:** `fal-ai/flux-2/klein/9b` (text → image) and `fal-ai/flux-2/klein/9b/edit` (with reference images, for consistency). About $0.01 per image.
+- **Why:** open weights, ~9 GB at fp8, so it fits in 16 GB VRAM. It accepts reference images, which we need for character consistency. OpenRouter has no open image models.
+- **Later:** the same model through local ComfyUI (already tested on this GPU, ~67 s per still).
+- **Rejected:** SDXL. Lower prompt adherence, and consistency needs extra adapters.
 
-## 4. Planner LLM: Ollama or Claude, chosen with one flag
-- **Why:** Ollama keeps the free pipeline at $0 and fully local. Claude shows how much a stronger planner adds.
-- **Rejected:** one hard-coded provider. We couldn't measure the difference.
+## 4. Planner LLM: OpenRouter, model chosen with one flag
+- **Default:** `qwen/qwen4-35b-a3b`. MoE with 3B active, ~20 GB at Q4: runs fast on 16 GB VRAM + RAM offload. It accepts images too, and supports structured output.
+- **Allowed (fit the PC):** `google/gemma-4-26b-a4b-it` (fits fully in VRAM at Q4), `openai/gpt-oss-20b`, `mistralai/mistral-small-2603`.
+- **Baseline:** a Claude model through the same API, to measure how much a stronger planner adds.
+- **Why OpenRouter:** one OpenAI-compatible API for every model, so switching is just changing the name.
+- **Rejected:** 100B+ models (e.g. gpt-oss-120b). They'd fill 80 GB of VRAM + RAM with no headroom.
 
 ## 5. One pydantic model for the storyboard
-- **Why:** it checks the LLM's JSON in one place, and its JSON schema is passed to both Ollama and Claude for structured output.
+- **Why:** it checks the LLM's JSON in one place, and its JSON schema is passed to the LLM as the structured-output format.
 - **Rejected:** hand-written JSON checks. More code, more bugs.
 
 ## 6. The paid side is run by hand, results copied into `benchmark/`
